@@ -1,0 +1,74 @@
+﻿@{
+    ViewData["Title"] = "Корзина";
+}
+<div class="px-6 md:px-16 py-10 max-w-4xl mx-auto">
+    <h1 class="text-3xl font-bold text-primary mb-8 text-center">Ваша корзина</h1>
+
+    <div id="cart-items" class="space-y-4 mb-10">
+    </div>
+
+    <div id="cart-footer" class="glass-card p-10 rounded-3xl text-center hidden">
+        <div class="flex justify-between items-center mb-8">
+            <span class="text-xl">Итого к оплате:</span>
+            <span id="cart-total" class="text-4xl font-bold text-primary">0 ₽</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <a asp-action="Catalog" class="py-4 border border-outline/20 rounded-full font-bold hover:bg-white transition-all">В каталог</a>
+            <a asp-action="Checkout" class="py-4 bg-primary text-white rounded-full font-bold shadow-lg hover:bg-primary-container transition-all">К оформлению</a>
+        </div>
+    </div>
+
+    <div id="empty-msg" class="text-center py-20">
+        <p class="text-on-surface-variant mb-6 text-lg">В вашей корзине пока пусто</p>
+        <a asp-action="Catalog" class="bg-primary text-white px-8 py-4 rounded-full font-bold">Перейти в магазин</a>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function renderCart() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const container = document.getElementById('cart-items');
+            const footer = document.getElementById('cart-footer');
+            const emptyMsg = document.getElementById('empty-msg');
+
+            if (cart.length === 0) {
+                container.innerHTML = '';
+                footer.classList.add('hidden');
+                emptyMsg.classList.remove('hidden');
+                return;
+            }
+
+            emptyMsg.classList.add('hidden');
+            footer.classList.remove('hidden');
+
+            container.innerHTML = cart.map(item => `
+                <div class="glass-card p-6 rounded-2xl flex items-center justify-between">
+                    <div class="flex items-center gap-6">
+                        <div class="w-16 h-16 bg-white rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined text-primary">smartphone</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">${item.name}</h4>
+                            <p class="text-sm text-primary font-bold">${item.price} ₽</p>
+                        </div>
+                    </div>
+                    <button onclick="removeFromCart(${item.id})" class="material-symbols-outlined text-error hover:scale-110 transition-transform">delete</button>
+                </div>
+            `).join('');
+
+            const total = cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('cart-total').innerText = total + ' ₽';
+        }
+
+        function removeFromCart(id) {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            cart = cart.filter(i => i.id !== id);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            renderCart();
+            updateCartBadge();
+        }
+
+        window.onload = renderCart;
+    </script>
+}

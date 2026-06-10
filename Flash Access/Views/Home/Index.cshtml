@@ -1,0 +1,24 @@
+﻿@{
+    ViewData["Title"] = "Главная";
+}
+<section class="px-6 md:px-16 py-20 text-center flex flex-col items-center">
+    <h1 class="text-5xl md:text-7xl font-bold text-primary mb-6 leading-tight">Стиль и защита <br /> в каждом движении</h1>
+    <p class="text-lg text-on-surface-variant max-w-2xl mb-10">Откройте для себя коллекцию премиальных аксессуаров Flash Access, созданных для тех, кто ценит эстетику и надежность.</p>
+    <div class="flex flex-wrap justify-center gap-4">
+        <a asp-action="Catalog" class="bg-primary text-white px-10 py-4 rounded-full font-bold hover:bg-primary-container transition-all">Перейти в магазин</a>
+        <a asp-action="Bundles" class="bg-primary-fixed text-primary px-10 py-4 rounded-full font-bold hover:scale-105 transition-all">Создать свой набор</a>
+    </div>
+</section>
+
+<section class="px-6 md:px-16 py-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div class="glass-card rounded-3xl p-10 flex flex-col justify-end min-h-[400px] bg-[url('https://images.unsplash.com/photo-1601593094921-1197df0567a2?q=80&w=800')] bg-cover">
+        <h2 class="text-3xl font-bold text-white mb-2">Новая коллекция</h2>
+        <p class="text-white/80 mb-4">Стеклянные чехлы с защитой от ударов.</p>
+        <a asp-action="Catalog" class="text-white font-bold underline">Смотреть всё</a>
+    </div>
+    <div class="glass-card rounded-3xl p-10 flex flex-col justify-end min-h-[400px] bg-primary text-white">
+        <h2 class="text-3xl font-bold mb-2">Наборы 2-в-1</h2>
+        <p class="text-white/80 mb-4">Чехол + Зарядное устройство со скидкой 25%.</p>
+        <a asp-action="Bundles" class="text-white font-bold underline">Собрать сейчас</a>
+    </div>
+</section>

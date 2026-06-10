@@ -1,0 +1,20 @@
+﻿@{
+    ViewData["Title"] = "Заказ оформлен";
+}
+
+<div class="flex flex-col items-center justify-center min-h-[65vh] px-4 text-center">
+    <div class="w-20 h-20 bg-emerald-50 text-emerald-600 flex items-center justify-center rounded-full mb-6">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+    </div>
+
+    <h1 class="text-3xl font-bold text-slate-900 mb-3">Заказ успешно оформлен!</h1>
+    <p class="text-slate-500 max-w-sm mb-8 text-base leading-relaxed">
+        Спасибо за покупку. Мы уже начали собирать ваш заказ и свяжемся с вами в ближайшее время для уточнения деталей.
+    </p>
+
+    <a href="@Url.Action("Index", "Home")" class="px-8 py-3.5 bg-primary text-white font-medium transition-all shadow-sm hover:opacity-90 block text-center" style="border-radius: 16px; background-color: #005954;">
+        Вернуться в каталог
+    </a>
+</div>

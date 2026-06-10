@@ -1,0 +1,97 @@
+﻿@{
+    ViewData["Title"] = "Центр поддержки";
+}
+
+<div class="px-6 md:px-16 py-12 max-w-7xl mx-auto">
+    <section class="text-center mb-16">
+        <h1 class="text-4xl md:text-5xl font-bold text-primary mb-6">Как мы можем вам помочь?</h1>
+        <p class="text-on-surface-variant mb-10 text-lg">Найдите ответы на часто задаваемые вопросы или свяжитесь с нашей командой поддержки.</p>
+        <div class="max-w-2xl mx-auto relative">
+            <input type="text" class="w-full pl-14 pr-6 py-4 rounded-full border-none shadow-md glass-card focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Поиск тем (доставка, гарантия, оплата...)" />
+            <span class="material-symbols-outlined absolute left-6 top-1/2 -translate-y-1/2 text-primary">search</span>
+        </div>
+    </section>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+        <div class="glass-card p-8 rounded-3xl hover:-translate-y-2 transition-all duration-300">
+            <div class="w-14 h-14 bg-primary-fixed rounded-2xl flex items-center justify-center mb-6">
+                <span class="material-symbols-outlined text-primary text-3xl">local_shipping</span>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Доставка</h3>
+            <p class="text-sm text-on-surface-variant mb-6">Узнайте сроки доставки и способы отслеживания вашего заказа в реальном времени.</p>
+            <a href="#" class="text-primary font-bold text-sm flex items-center gap-2 hover:gap-4 transition-all">Подробнее <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+        </div>
+
+        <div class="glass-card p-8 rounded-3xl hover:-translate-y-2 transition-all duration-300">
+            <div class="w-14 h-14 bg-primary-fixed rounded-2xl flex items-center justify-center mb-6">
+                <span class="material-symbols-outlined text-primary text-3xl">verified</span>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Гарантия</h3>
+            <p class="text-sm text-on-surface-variant mb-6">На все аксессуары Flash Access действует официальная гарантия качества сроком 1 год.</p>
+            <a href="#" class="text-primary font-bold text-sm flex items-center gap-2 hover:gap-4 transition-all">Подробнее <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+        </div>
+
+        <div class="glass-card p-8 rounded-3xl hover:-translate-y-2 transition-all duration-300">
+            <div class="w-14 h-14 bg-primary-fixed rounded-2xl flex items-center justify-center mb-6">
+                <span class="material-symbols-outlined text-primary text-3xl">cached</span>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Возвраты</h3>
+            <p class="text-sm text-on-surface-variant mb-6">Мы обеспечиваем легкий возврат или обмен товара в течение 30 дней с момента покупки.</p>
+            <a href="#" class="text-primary font-bold text-sm flex items-center gap-2 hover:gap-4 transition-all">Подробнее <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+        </div>
+    </div>
+
+    <div class="max-w-3xl mx-auto">
+        <h2 class="text-3xl font-bold text-primary mb-8 text-center">Часто задаваемые вопросы</h2>
+        <div class="space-y-4">
+            <details class="group glass-card rounded-2xl">
+                <summary class="flex justify-between items-center p-6 cursor-pointer list-none font-bold text-on-surface">
+                    Как отследить мой заказ?
+                    <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+                </summary>
+                <div class="px-6 pb-6 text-on-surface-variant text-sm leading-relaxed border-t border-outline/5 pt-4">
+                    После отправки вашего заказа вы получите email-уведомление с уникальным трек-номером. Вы можете ввести этот номер на странице «Отслеживание» в личном кабинете или на сайте курьерской службы.
+                </div>
+            </details>
+
+            <details class="group glass-card rounded-2xl">
+                <summary class="flex justify-between items-center p-6 cursor-pointer list-none font-bold text-on-surface">
+                    Как быстро отправляется заказ?
+                    <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+                </summary>
+                <div class="px-6 pb-6 text-on-surface-variant text-sm leading-relaxed border-t border-outline/5 pt-4">
+                    Мы обрабатываем и подготавливаем заказы к отправке в течение 24 часов. Доставка по городу обычно занимает 1-2 рабочих дня, в зависимости от выбранного способа.
+                </div>
+            </details>
+
+            <details class="group glass-card rounded-2xl">
+                <summary class="flex justify-between items-center p-6 cursor-pointer list-none font-bold text-on-surface">
+                    Есть ли гарантия на чехлы и аксессуары?
+                    <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+                </summary>
+                <div class="px-6 pb-6 text-on-surface-variant text-sm leading-relaxed border-t border-outline/5 pt-4">
+                    Да, мы предоставляем 12 месяцев полной гарантии на все наши изделия. Гарантия распространяется на заводской брак и дефекты материалов при нормальном использовании.
+                </div>
+            </details>
+
+            <details class="group glass-card rounded-2xl">
+                <summary class="flex justify-between items-center p-6 cursor-pointer list-none font-bold text-on-surface">
+                    Какие материалы используются в производстве?
+                    <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+                </summary>
+                <div class="px-6 pb-6 text-on-surface-variant text-sm leading-relaxed border-t border-outline/5 pt-4">
+                    Для чехлов серии Glass мы используем закаленное японское стекло (Asahi) и ударопрочный поликарбонат. Аксессуары серии Silk изготавливаются из премиального гипоаллергенного силикона с покрытием soft-touch.
+                </div>
+            </details>
+        </div>
+    </div>
+
+    <div class="mt-20 glass-card rounded-3xl p-10 text-center">
+        <h2 class="text-2xl font-bold text-primary mb-4">Не нашли ответ на свой вопрос?</h2>
+        <p class="text-on-surface-variant mb-8 text-sm">Наша служба поддержки работает ежедневно с 9:00 до 21:00.</p>
+        <div class="flex flex-wrap justify-center gap-4">
+            <button class="bg-primary text-white px-8 py-3 rounded-full font-bold hover:bg-primary-container transition-all">Написать в чат</button>
+            <button class="border border-primary text-primary px-8 py-3 rounded-full font-bold hover:bg-primary hover:text-white transition-all">Связаться по Email</button>
+        </div>
+    </div>
+</div>

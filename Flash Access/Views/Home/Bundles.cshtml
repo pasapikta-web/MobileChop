@@ -1,0 +1,102 @@
+﻿@{
+    ViewData["Title"] = "Конструктор наборов";
+}
+<div class="px-6 md:px-16 py-10 max-w-7xl mx-auto">
+    <header class="mb-12">
+        <h1 class="text-4xl font-bold text-primary mb-4">Соберите свой набор</h1>
+        <p class="text-on-surface-variant">Выберите чехол и аксессуар, чтобы получить скидку 25%.</p>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-8 space-y-10">
+            <section class="glass-card p-8 rounded-3xl">
+                <h2 class="text-xl font-bold mb-6 flex items-center gap-3">
+                    <span class="bg-primary text-white w-8 h-8 rounded-full flex items-center justify-center text-xs">1</span>
+                    Выберите чехол
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div onclick="selectItem('case', 'Flash Glass Pro', 3490, this)" class="bundle-item border-2 border-transparent p-5 rounded-2xl bg-white cursor-pointer hover:border-primary/30 transition-all">
+                        <div class="aspect-video bg-gray-50 rounded-xl mb-4"></div>
+                        <h4 class="font-bold">Flash Glass Pro</h4>
+                        <p class="text-sm text-primary">3 490 ₽</p>
+                    </div>
+                    <div onclick="selectItem('case', 'Flash Matte', 2990, this)" class="bundle-item border-2 border-transparent p-5 rounded-2xl bg-white cursor-pointer hover:border-primary/30 transition-all">
+                        <div class="aspect-video bg-gray-50 rounded-xl mb-4"></div>
+                        <h4 class="font-bold">Flash Matte</h4>
+                        <p class="text-sm text-primary">2 990 ₽</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="glass-card p-8 rounded-3xl">
+                <h2 class="text-xl font-bold mb-6 flex items-center gap-3">
+                    <span class="bg-primary text-white w-8 h-8 rounded-full flex items-center justify-center text-xs">2</span>
+                    Добавьте аксессуар
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div onclick="selectItem('acc', 'PowerDrive 20W', 1990, this)" class="bundle-item border-2 border-transparent p-5 rounded-2xl bg-white cursor-pointer hover:border-primary/30 transition-all">
+                        <h4 class="font-bold">PowerDrive 20W</h4>
+                        <p class="text-sm text-primary">1 990 ₽</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <aside class="lg:col-span-4">
+            <div class="glass-card p-8 rounded-3xl sticky top-32">
+                <h3 class="text-xl font-bold mb-6">Ваш набор</h3>
+                <div id="bundle-summary" class="space-y-4 mb-8 text-sm text-on-surface-variant">
+                    <p>Ничего не выбрано</p>
+                </div>
+                <div class="border-t pt-6 space-y-3">
+                    <div class="flex justify-between text-sm">
+                        <span>Сумма:</span>
+                        <span id="subtotal">0 ₽</span>
+                    </div>
+                    <div class="flex justify-between text-primary font-bold text-xl">
+                        <span>Итого:</span>
+                        <span id="total">0 ₽</span>
+                    </div>
+                </div>
+                <button onclick="addBundleToCart()" class="w-full bg-primary text-white py-4 rounded-full mt-8 font-bold shadow-lg disabled:opacity-50" id="add-bundle-btn" disabled>В корзину</button>
+            </div>
+        </aside>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let bundle = { case: null, acc: null };
+
+        function selectItem(type, name, price, el) {
+            document.querySelectorAll(`.bundle-item`).forEach(i => {
+                if (i.onclick.toString().includes(`'${type}'`)) i.classList.remove('border-primary', 'bg-primary/5');
+            });
+            el.classList.add('border-primary', 'bg-primary/5');
+            bundle[type] = { name, price };
+            updateSummary();
+        }
+
+        function updateSummary() {
+            let html = '';
+            let subtotal = 0;
+            if (bundle.case) { html += `<div class="flex justify-between"><span>${bundle.case.name}</span><span>${bundle.case.price} ₽</span></div>`; subtotal += bundle.case.price; }
+            if (bundle.acc) { html += `<div class="flex justify-between"><span>${bundle.acc.name}</span><span>${bundle.acc.price} ₽</span></div>`; subtotal += bundle.acc.price; }
+
+            document.getElementById('bundle-summary').innerHTML = html || '<p>Ничего не выбрано</p>';
+            document.getElementById('subtotal').innerText = subtotal + ' ₽';
+
+            let discount = (bundle.case && bundle.acc) ? 0.75 : 1;
+            document.getElementById('total').innerText = Math.round(subtotal * discount) + ' ₽';
+            document.getElementById('add-bundle-btn').disabled = !bundle.case;
+        }
+
+        function addBundleToCart() {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            if (bundle.case) cart.push({ id: Date.now(), name: bundle.case.name + ' (Набор)', price: bundle.case.price });
+            if (bundle.acc) cart.push({ id: Date.now() + 1, name: bundle.acc.name + ' (Набор)', price: bundle.acc.price });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            window.location.href = '@Url.Action("Cart")';
+        }
+    </script>
+}

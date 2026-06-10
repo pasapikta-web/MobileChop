@@ -1,0 +1,144 @@
+﻿@{
+    ViewData["Title"] = "Оформление заказа";
+}
+
+<div class="px-6 md:px-16 py-12 max-w-7xl mx-auto">
+    <h1 class="text-4xl font-bold text-primary mb-10">Оформление заказа</h1>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+        <form asp-action="ProcessCheckout" method="post" id="checkout-form" class="space-y-8">
+            <section class="glass-card rounded-[32px] p-8 space-y-4">
+                <h2 class="text-xl font-bold mb-6 text-primary flex items-center gap-2">
+                    <span class="material-symbols-outlined">contact_mail</span>
+                    1. Контактные данные
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input type="text" name="FirstName" placeholder="Имя" class="rounded-xl border-outline/20 p-4 bg-white focus:ring-2 focus:ring-primary/20 outline-none" required />
+                    <input type="text" name="LastName" placeholder="Фамилия" class="rounded-xl border-outline/20 p-4 bg-white focus:ring-2 focus:ring-primary/20 outline-none" required />
+                    <input type="email" name="Email" placeholder="Email" class="w-full rounded-xl border-outline/20 p-4 bg-white md:col-span-2 focus:ring-2 focus:ring-primary/20 outline-none" required />
+                    <input type="tel" name="Phone" placeholder="Телефон" class="w-full rounded-xl border-outline/20 p-4 bg-white md:col-span-2 focus:ring-2 focus:ring-primary/20 outline-none" required />
+                    <input type="text" name="Address" placeholder="Адрес доставки" class="w-full rounded-xl border-outline/20 p-4 bg-white md:col-span-2 focus:ring-2 focus:ring-primary/20 outline-none" required />
+                </div>
+            </section>
+
+            <section class="glass-card rounded-[32px] p-8">
+                <h2 class="text-xl font-bold mb-6 text-primary flex items-center gap-2">
+                    <span class="material-symbols-outlined">local_shipping</span>
+                    2. Доставка
+                </h2>
+                <div class="space-y-4">
+                    <label class="flex items-center gap-4 p-4 rounded-2xl cursor-pointer border-2 border-primary bg-primary/5 transition-all">
+                        <input type="radio" name="shipping" value="courier" checked class="text-primary focus:ring-primary" />
+                        <div class="flex-grow">
+                            <p class="font-bold">Курьерская доставка</p>
+                            <p class="text-xs text-on-surface-variant">1-2 дня, Бесплатно</p>
+                        </div>
+                        <span class="material-symbols-outlined text-primary">moped</span>
+                    </label>
+                    <label class="flex items-center gap-4 p-4 rounded-2xl cursor-pointer border border-outline/10 hover:border-primary/50 transition-all bg-white">
+                        <input type="radio" name="shipping" value="pickup" class="text-primary focus:ring-primary" />
+                        <div class="flex-grow">
+                            <p class="font-bold">Самовывоз</p>
+                            <p class="text-xs text-on-surface-variant">Сегодня, Бесплатно</p>
+                        </div>
+                        <span class="material-symbols-outlined text-on-surface-variant">store</span>
+                    </label>
+                </div>
+            </section>
+
+            <button type="submit" class="w-full bg-primary text-white py-5 rounded-full font-bold text-lg hover:bg-primary-container hover:scale-[1.02] active:scale-95 transition-all shadow-xl shadow-primary/20 flex items-center justify-center gap-3">
+                <span class="material-symbols-outlined">check_circle</span>
+                Подтвердить заказ
+            </button>
+        </form>
+
+        <aside class="lg:sticky lg:top-32">
+            <div class="glass-card rounded-[32px] p-8 shadow-sm">
+                <h3 class="text-2xl font-bold mb-6 text-primary">Ваш заказ</h3>
+
+                <div id="checkout-items" class="space-y-4 mb-8 max-h-[400px] overflow-y-auto pr-2">
+                    <div class="animate-pulse flex space-y-4 flex-col">
+                        <div class="h-4 bg-gray-200 rounded w-3/4"></div>
+                        <div class="h-4 bg-gray-200 rounded w-1/2"></div>
+                    </div>
+                </div>
+
+                <div class="space-y-3 border-t border-outline/10 pt-6">
+                    <div class="flex justify-between text-on-surface-variant">
+                        <span>Товары</span>
+                        <span id="subtotal">0 ₽</span>
+                    </div>
+                    <div class="flex justify-between text-on-surface-variant">
+                        <span>Доставка</span>
+                        <span class="text-primary font-bold">Бесплатно</span>
+                    </div>
+                    <div class="flex justify-between items-center text-3xl font-bold text-primary pt-4">
+                        <span>Итого</span>
+                        <span id="checkout-total">0 ₽</span>
+                    </div>
+                </div>
+
+                <p class="text-[11px] text-on-surface-variant text-center mt-6 leading-relaxed">
+                    Нажимая кнопку «Подтвердить заказ», вы соглашаетесь с <a href="#" class="underline hover:text-primary">условиями оферты</a> и политикой конфиденциальности.
+                </p>
+            </div>
+        </aside>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function loadCheckoutData() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const container = document.getElementById('checkout-items');
+            const subtotalElement = document.getElementById('subtotal');
+            const totalElement = document.getElementById('checkout-total');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8">
+                        <span class="material-symbols-outlined text-4xl text-outline/30 mb-2">shopping_basket</span>
+                        <p class="text-on-surface-variant">Ваша корзина пуста</p>
+                        <a href="/Home/Catalog" class="text-primary font-bold text-sm underline mt-2 block">Вернуться в каталог</a>
+                    </div>
+                `;
+                subtotalElement.innerText = '0 ₽';
+                totalElement.innerText = '0 ₽';
+                document.querySelector('button[type="submit"]').disabled = true;
+                document.querySelector('button[type="submit"]').classList.add('opacity-50', 'cursor-not-allowed');
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = cart.map(item => {
+                total += item.price;
+                return `
+                    <div class="flex justify-between items-start gap-4 animate-in fade-in duration-500">
+                        <div class="flex flex-col">
+                            <span class="font-bold text-on-surface">${item.name}</span>
+                            <span class="text-xs text-on-surface-variant">Арт: ${Math.floor(Math.random() * 10000)}</span>
+                        </div>
+                        <span class="font-bold whitespace-nowrap">${item.price.toLocaleString()} ₽</span>
+                    </div>
+                `;
+            }).join('');
+
+            const formattedTotal = total.toLocaleString() + ' ₽';
+            subtotalElement.innerText = formattedTotal;
+            totalElement.innerText = formattedTotal;
+        }
+        window.addEventListener('load', loadCheckoutData);
+        document.querySelectorAll('input[name="shipping"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                document.querySelectorAll('input[name="shipping"]').forEach(r => {
+                    r.parentElement.classList.remove('border-primary', 'bg-primary/5');
+                    r.parentElement.classList.add('border-outline/10', 'bg-white');
+                });
+                if (e.target.checked) {
+                    e.target.parentElement.classList.add('border-primary', 'bg-primary/5');
+                    e.target.parentElement.classList.remove('border-outline/10', 'bg-white');
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,181 @@
+﻿@{
+    ViewData["Title"] = "Личный кабинет";
+}
+
+<div class="px-6 md:px-16 py-12 max-w-7xl mx-auto animate-in fade-in duration-300">
+    <div class="flex flex-col lg:flex-row gap-12">
+        <aside class="w-full lg:w-1/4 space-y-4">
+            <div class="glass-card rounded-2xl p-6 text-center">
+                <div class="w-24 h-24 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto text-4xl font-bold mb-4">
+                    ПП
+                </div>
+                <h2 class="text-xl font-bold text-primary">Павел Пикта</h2>
+                <p class="text-xs text-on-surface-variant mt-1">Клиент с 2025 года</p>
+            </div>
+            <div class="glass-card rounded-2xl p-3 flex flex-col gap-1">
+                <button onclick="switchTab('personal')" id="tab-btn-personal" class="flex items-center gap-3 w-full p-4 rounded-xl text-left font-semibold transition-all bg-primary text-white">
+                    <span class="material-symbols-outlined">person</span>
+                    Личные данные
+                </button>
+                <button onclick="switchTab('orders')" id="tab-btn-orders" class="flex items-center gap-3 w-full p-4 rounded-xl text-left font-semibold transition-all text-on-surface-variant hover:bg-black/5">
+                    <span class="material-symbols-outlined">package</span>
+                    История заказов
+                </button>
+                <button onclick="switchTab('security')" id="tab-btn-security" class="flex items-center gap-3 w-full p-4 rounded-xl text-left font-semibold transition-all text-on-surface-variant hover:bg-black/5">
+                    <span class="material-symbols-outlined">shield</span>
+                    Безопасность
+                </button>
+                <button onclick="switchTab('notifications')" id="tab-btn-notifications" class="flex items-center gap-3 w-full p-4 rounded-xl text-left font-semibold transition-all text-on-surface-variant hover:bg-black/5">
+                    <span class="material-symbols-outlined">notifications</span>
+                    Уведомления
+                </button>
+            </div>
+        </aside>
+
+        <div class="flex-grow">
+            <div id="tab-personal" class="profile-tab glass-card rounded-2xl p-8 space-y-6">
+                <h3 class="text-2xl font-bold text-primary">Личные данные</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Имя</label>
+                        <input type="text" value="Павел" class="w-full rounded-xl border-outline/20 p-4 bg-white outline-none focus:border-primary transition-all" />
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Фамилия</label>
+                        <input type="text" value="Пикта" class="w-full rounded-xl border-outline/20 p-4 bg-white outline-none focus:border-primary transition-all" />
+                    </div>
+                    <div class="space-y-2 md:col-span-2">
+                        <label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Email</label>
+                        <input type="email" value="pavel.pikta@example.com" class="w-full rounded-xl border-outline/20 p-4 bg-white outline-none focus:border-primary transition-all" />
+                    </div>
+                    <div class="space-y-2 md:col-span-2">
+                        <label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Телефон</label>
+                        <input type="tel" value="+375 (29) 123-45-67" class="w-full rounded-xl border-outline/20 p-4 bg-white outline-none focus:border-primary transition-all" />
+                    </div>
+                </div>
+                <div class="flex justify-end pt-4">
+                    <button onclick="showToast()" class="bg-primary text-white px-8 py-4 rounded-full font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">
+                        Сохранить изменения
+                    </button>
+                </div>
+            </div>
+
+            <div id="tab-orders" class="profile-tab glass-card rounded-2xl p-8 space-y-6 hidden">
+                <h3 class="text-2xl font-bold text-primary">История заказов</h3>
+                <div class="space-y-4">
+                    <div class="border border-outline/10 p-6 rounded-xl bg-white space-y-3">
+                        <div class="flex justify-between items-center flex-wrap gap-2">
+                            <div>
+                                <span class="font-bold text-primary">Заказ №48291</span>
+                                <span class="text-xs text-on-surface-variant ml-3">от 14 мая 2026</span>
+                            </div>
+                            <span class="bg-emerald-100 text-emerald-800 text-xs px-3 py-1 rounded-full font-bold">Доставлен</span>
+                        </div>
+                        <div class="text-sm text-on-surface-variant">
+                            Flash Carbon Case iPhone 15 Pro Max × 1
+                        </div>
+                        <div class="flex justify-between items-center pt-2 border-t border-outline/5 text-sm">
+                            <span>Сумма заказа:</span>
+                            <span class="font-bold">5 990 ₽</span>
+                        </div>
+                    </div>
+                    <div class="border border-outline/10 p-6 rounded-xl bg-white space-y-3">
+                        <div class="flex justify-between items-center flex-wrap gap-2">
+                            <div>
+                                <span class="font-bold text-primary">Заказ №47102</span>
+                                <span class="text-xs text-on-surface-variant ml-3">от 20 апреля 2026</span>
+                            </div>
+                            <span class="bg-emerald-100 text-emerald-800 text-xs px-3 py-1 rounded-full font-bold">Доставлен</span>
+                        </div>
+                        <div class="text-sm text-on-surface-variant">
+                            Flash GaN Charger 65W Dual Port × 1, Flash Nylon Braided 1m × 2
+                        </div>
+                        <div class="flex justify-between items-center pt-2 border-t border-outline/5 text-sm">
+                            <span>Сумма заказа:</span>
+                            <span class="font-bold">6 070 ₽</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-security" class="profile-tab glass-card rounded-2xl p-8 space-y-6 hidden">
+                <h3 class="text-2xl font-bold text-primary">Безопасность</h3>
+                <div class="space-y-6 max-w-md">
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Текущий пароль</label>
+                        <input type="password" placeholder="••••••••" class="w-full rounded-xl border-outline/20 p-4 bg-white outline-none" />
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Новый пароль</label>
+                        <input type="password" placeholder="Минимум 8 знаков" class="w-full rounded-xl border-outline/20 p-4 bg-white outline-none" />
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Повторите новый пароль</label>
+                        <input type="password" placeholder="Минимум 8 знаков" class="w-full rounded-xl border-outline/20 p-4 bg-white outline-none" />
+                    </div>
+                    <button onclick="showToast()" class="bg-primary text-white px-8 py-4 rounded-full font-bold shadow-md transition-all hover:opacity-90">
+                        Обновить пароль
+                    </button>
+                </div>
+            </div>
+
+            <div id="tab-notifications" class="profile-tab glass-card rounded-2xl p-8 space-y-6 hidden">
+                <h3 class="text-2xl font-bold text-primary">Настройки уведомлений</h3>
+                <div class="space-y-4">
+                    <label class="flex items-center gap-4 p-4 rounded-xl cursor-pointer hover:bg-black/5 transition-all">
+                        <input type="checkbox" checked class="rounded text-primary focus:ring-primary w-5 h-5" />
+                        <div>
+                            <p class="font-bold">Статусы заказов</p>
+                            <p class="text-xs text-on-surface-variant">Получать сообщения об изменении этапов доставки по Email и SMS.</p>
+                        </div>
+                    </label>
+                    <label class="flex items-center gap-4 p-4 rounded-xl cursor-pointer hover:bg-black/5 transition-all">
+                        <input type="checkbox" checked class="rounded text-primary focus:ring-primary w-5 h-5" />
+                        <div>
+                            <p class="font-bold">Скидки и персональные наборы</p>
+                            <p class="text-xs text-on-surface-variant">Уведомления о закрытых распродажах аксессуаров и промокодах.</p>
+                        </div>
+                    </label>
+                    <label class="flex items-center gap-4 p-4 rounded-xl cursor-pointer hover:bg-black/5 transition-all">
+                        <input type="checkbox" class="rounded text-primary focus:ring-primary w-5 h-5" />
+                        <div>
+                            <p class="font-bold">Новости сообщества</p>
+                            <p class="text-xs text-on-surface-variant">Еженедельные дайджесты обзоров новых технологических девайсов.</p>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="toast-message" class="fixed bottom-8 right-8 bg-primary text-white px-6 py-4 rounded-xl font-semibold shadow-2xl transition-all translate-y-24 opacity-0 z-50 flex items-center gap-3">
+    <span class="material-symbols-outlined">check_circle</span>
+    Данные успешно сохранены!
+</div>
+
+@section Scripts {
+    <script>
+        function switchTab(tabName) {
+            document.querySelectorAll('.profile-tab').forEach(tab => tab.classList.add('hidden'));
+            document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+            document.querySelectorAll('aside button').forEach(btn => {
+                btn.classList.remove('bg-primary', 'text-white');
+                btn.classList.add('text-on-surface-variant', 'hover:bg-black/5');
+            });
+
+            const activeBtn = document.getElementById('tab-btn-' + tabName);
+            activeBtn.classList.add('bg-primary', 'text-white');
+            activeBtn.classList.remove('text-on-surface-variant', 'hover:bg-black/5');
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast-message');
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+}
